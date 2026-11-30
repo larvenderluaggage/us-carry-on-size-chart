@@ -4,7 +4,7 @@ Published by LARVENDER Luggage · Airline policies checked November 30, 2026.
 
 For overhead suitcases, Alaska, American, Delta and JetBlue list a maximum of **22 × 14 × 9 inches**. Frontier and Southwest list **24 × 16 × 10 inches**. Measure the packed bag, including wheels and handles, and compare all three sides.
 
-[Download the Excel chart](./us-carry-on-size-chart.xlsx?raw=true) · [Download the CSV](./us-carry-on-size-chart.csv?raw=true)
+[Download the Excel chart](./us-carry-on-size-chart.xlsx?raw=true) · [Download the CSV](./us-carry-on-size-chart.csv?raw=true) · [Read the full U.S. airline carry-on size guide on LARVENDER](https://larvender.com/blogs/travel-guides/us-airline-carry-on-size-chart)
 
 | Airline and official policy | Maximum outside dimensions (in) | Equivalent (cm) | Before you fly |
 |---|---|---|---|
@@ -28,3 +28,4 @@ For a step-by-step measuring guide, see [How to measure a suitcase, including wh
 ## Sources and scope
 
 Each airline name links to its official policy. The table covers six U.S. carriers and standard overhead suitcases. Fares and aircraft can affect what you may bring aboard even when your bag meets the dimensions. See your booking for the allowance on your flight.
+
