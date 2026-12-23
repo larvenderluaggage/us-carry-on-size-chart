@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en-US">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Carry-On Size Checker and Printable Worksheet | LARVENDER</title>
+<meta name="description" content="Compare your packed carry-on with your airline's exterior size limits, side by side, in inches or centimeters.">
+<style>
+body { max-width: 48rem; margin: 2rem auto; padding: 0 1rem; font: 1rem/1.55 system-ui, sans-serif; color: #193035; }
+fieldset { border: 1px solid #9eb2b5; margin: 1rem 0; border-radius: .5rem; }
+label { display: inline-block; margin: .3rem .8rem .3rem 0; }
+input { display: block; width: 7rem; }
+button, input, select { font: inherit; }
+output { display: block; margin: 1rem 0; white-space: pre-line; }
+@media print { button { display: none; } fieldset { break-inside: avoid; } }
+</style>
+<main>
+<h1>Carry-On Size Checker</h1>
+<p>Zip your packed suitcase, retract the telescoping handle, and measure the outermost points, including wheels, fixed handles and filled pockets. Remeasure if you expand the bag.</p>
+<form id="checker">
+<label>Units <select name="units"><option value="in">Inches</option><option value="cm">Centimeters</option></select></label>
+<fieldset>
+<legend>Packed suitcase measurements</legend>
+<label>Height <input name="bag-height" type="number" min="0" step="any" required></label>
+<label>Width <input name="bag-width" type="number" min="0" step="any" required></label>
+<label>Depth <input name="bag-depth" type="number" min="0" step="any" required></label>
+</fieldset>
+<fieldset>
+<legend>Operating airline's limits for this flight</legend>
+<label>Height <input name="limit-height" type="number" min="0" step="any" required></label>
+<label>Width <input name="limit-width" type="number" min="0" step="any" required></label>
+<label>Depth <input name="limit-depth" type="number" min="0" step="any" required></label>
+</fieldset>
+<button type="submit">Check each side</button>
+<button type="button" id="print">Print worksheet</button>
+<output id="result" aria-live="polite"></output>
+</form>
+<p>Use the same unit for both sets of numbers. Check each flight separately, including your return. A size match is only a dimension check. Confirm weight, what your fare includes, and any aircraft restrictions with the operating airline.</p>
+<ul>
+<li><a href="https://larvender.com/blogs/travel-guides/how-to-measure-a-suitcase">LARVENDER suitcase measuring guide</a></li>
+<li><a href="https://larvender.com/blogs/travel-guides/us-airline-carry-on-size-chart">U.S. airline carry-on size chart and policy links</a></li>
+</ul>
+</main>
+<script>
+const form = document.querySelector('#checker');
+const result = document.querySelector('#result');
+const axes = ['height', 'width', 'depth'];
+form.addEventListener('input', () => { result.textContent = ''; });
+form.addEventListener('submit', event => {
+  event.preventDefault();
+  const values = new FormData(form);
+  const measurements = axes.map(axis => ({
+    axis,
+    size: Number(values.get('bag-' + axis)),
+    limit: Number(values.get('limit-' + axis)),
+  }));
+  if (measurements.some(({size, limit}) => size <= 0 || limit <= 0)) {
+    result.textContent = 'Enter a measurement greater than zero for every side.';
+    return;
+  }
+  const lines = measurements.map(({axis, size, limit}) => {
+    const unit = values.get('units');
+    const status = size > limit ? 'exceeds limit' : 'within limit';
+    return axis.toUpperCase() + ': ' + size + ' / ' + limit + ' ' + unit + ' — ' + status;
+  });
+  result.textContent = lines.join('\n');
+});
+document.querySelector('#print').addEventListener('click', () => window.print());
+</script>
+</html>

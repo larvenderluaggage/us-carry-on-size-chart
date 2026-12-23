@@ -25,6 +25,10 @@ Dimensions are listed from longest to shortest. Centimeters here are exact conve
 
 For a step-by-step measuring guide, see [How to measure a suitcase, including wheels and handles, by LARVENDER](https://larvender.com/blogs/travel-guides/how-to-measure-a-suitcase).
 
+## Carry-on size checker and printable worksheet
+
+[Download the HTML worksheet](carry-on-size-check.html) and open it in a browser. Enter your packed suitcase measurements and the limits for your flight in the same unit. The worksheet checks each side separately and can be printed. For measuring instructions, see the [LARVENDER measuring guide](https://larvender.com/blogs/travel-guides/how-to-measure-a-suitcase).
+
 ## Sources and scope
 
 Each airline name links to its official policy. The table covers six U.S. carriers and standard overhead suitcases. Fares and aircraft can affect what you may bring aboard even when your bag meets the dimensions. See your booking for the allowance on your flight.
